@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "powerbi_hubs",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "hub_id": "HUB-01", "hub_name": "CentrePort Canada Logistics Hub", "corridor": "NW Perimeter / Hwy 101", "monthly_lease_cad": 24500.0 }, "geometry": { "type": "Point", "coordinates": [ -97.2915, 49.9365 ] } },
+{ "type": "Feature", "properties": { "hub_id": "HUB-02", "hub_name": "Inkster Cold-Storage Park", "corridor": "North / Route 90 & Hwy 7", "monthly_lease_cad": 19800.0 }, "geometry": { "type": "Point", "coordinates": [ -97.1852, 49.9468 ] } },
+{ "type": "Feature", "properties": { "hub_id": "HUB-03", "hub_name": "St. Boniface Industrial Terminal", "corridor": "East / Hwy 1E & Hwy 59", "monthly_lease_cad": 18200.0 }, "geometry": { "type": "Point", "coordinates": [ -97.0785, 49.8825 ] } },
+{ "type": "Feature", "properties": { "hub_id": "HUB-04", "hub_name": "Headingley Trans-Canada Depot", "corridor": "West / Hwy 1W & Hwy 100", "monthly_lease_cad": 15500.0 }, "geometry": { "type": "Point", "coordinates": [ -97.412, 49.8755 ] } }
+]
+}
