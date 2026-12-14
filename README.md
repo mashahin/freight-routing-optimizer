@@ -1,4 +1,4 @@
-# Cold-Chain & Agricultural Freight Bottleneck Optimizer (Winnipeg & Southern Manitoba)
+# Cold-Chain & Agricultural Freight Bottleneck Optimizer V1.0 (Winnipeg & Southern Manitoba)
 
 A geospatial network routing and warehouse site-selection pipeline that quantifies commercial trucking fuel costs, 60-minute delivery SLA coverage, and **Manitoba Spring Road Weight Restriction** detour penalties across Southern Manitoba.
 
@@ -30,8 +30,7 @@ Freight carriers, food distributors, and agricultural haulers operating out of W
 │        Python Network, Isochrone & VRP Engine (`NetworkX`)        │
 │  • Normal Season (80–100 km/h) vs. Spring Thaw PR Impedance (28)  │
 │  • Simulates 120 routes (4 Hubs × 15 Regional Stops × 2 Seasons)  │
-│  • Generates 60-min drive-time isochrones (`shapely.concave_hull`)│
-│  • Solves Multi-Stop Capacitated VRP (`Google OR-Tools`)          │
+│  • Generates 60-min drive-time isochrones (`shapely.concave_hull`)│        │
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
@@ -46,8 +45,7 @@ Freight carriers, food distributors, and agricultural haulers operating out of W
 ┌───────────────────────────────────────────────────────────────────┐
 │               Power BI Fleet & Hub Site Optimizer                 │
 │  • Native Bubble Map (SLA coverage) + Shape Map (60m Isochrones)  │
-│  • Grouped Hub × Season Total Cost comparison chart               │
-│  • Multi-Stop VRP Savings KPI & exportable detour dispatch manifest│
+│  • Grouped Hub × Season Total Cost comparison chart               ││
 └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -71,7 +69,6 @@ freight-routing-optimizer/
 │   ├── 01_load_locations.py            # Loads candidate hubs & regional stops to PostGIS
 │   ├── 02_route_simulator.py           # Downloads OSM graph, runs Dijkstra & loads routes
 │   ├── 03_generate_isochrones.py       # Builds 60-min concave-hull service polygons
-│   └── 04_milkrun_vrp.py               # Solves multi-stop CVRP milk runs via OR-Tools (yet to be implemented)
 ├── .env.example                        # Database connection variables template
 └── README.md
 ```
