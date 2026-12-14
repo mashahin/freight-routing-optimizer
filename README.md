@@ -27,25 +27,25 @@ Freight carriers, food distributors, and agricultural haulers operating out of W
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
-│        Python Network, Isochrone & VRP Engine (`NetworkX`)        │
+│              Python Network and Isochrone (`NetworkX`)            │
 │  • Normal Season (80–100 km/h) vs. Spring Thaw PR Impedance (28)  │
 │  • Simulates 120 routes (4 Hubs × 15 Regional Stops × 2 Seasons)  │
-│  • Generates 60-min drive-time isochrones (`shapely.concave_hull`)│        │
+│  • Generates 60-min drive-time isochrones (`shapely.concave_hull`)│
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
 │              PostgreSQL 14 + PostGIS Spatial Warehouse            │
 │  • `dim_hubs`, `dim_destinations` & `dim_isochrones` (GIST)       │
-│  • `fact_route_simulations` & `fact_vrp_savings`                  │
-│  • `vw_hub_route_analytics` (Total Op Cost, Detours & 60m SLA)    │
+│  • `fact_route_simulations` & `vw_hub_route_analytics`            |
+|                (Total Op Cost, Detours & 60m SLA)                 │
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
 │               Power BI Fleet & Hub Site Optimizer                 │
 │  • Native Bubble Map (SLA coverage) + Shape Map (60m Isochrones)  │
-│  • Grouped Hub × Season Total Cost comparison chart               ││
+│  • Grouped Hub × Season Total Cost comparison chart               │
 └───────────────────────────────────────────────────────────────────┘
 ```
 
