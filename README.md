@@ -27,26 +27,27 @@ Freight carriers, food distributors, and agricultural haulers operating out of W
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
-│              Python Graph & Impedance Engine (`NetworkX`)         │
-│  • Normal Season: Full highway speeds (80–100 km/h)               │
-│  • Spring Thaw: Secondary PR road impedance penalty -> RTAC detour│
+│        Python Network, Isochrone & VRP Engine (`NetworkX`)        │
+│  • Normal Season (80–100 km/h) vs. Spring Thaw PR Impedance (28)  │
 │  • Simulates 120 routes (4 Hubs × 15 Regional Stops × 2 Seasons)  │
+│  • Generates 60-min drive-time isochrones (`shapely.concave_hull`)│
+│  • Solves Multi-Stop Capacitated VRP (`Google OR-Tools`)          │
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
 │              PostgreSQL 14 + PostGIS Spatial Warehouse            │
-│  • `dim_hubs` & `dim_destinations` (GIST-indexed Points + Lat/Lon)│
-│  • `fact_route_simulations` (LineString route geometries & costs) │
-│  • `vw_hub_route_analytics` (Detour deltas & 60-min SLA flags)    │
+│  • `dim_hubs`, `dim_destinations` & `dim_isochrones` (GIST)       │
+│  • `fact_route_simulations` & `fact_vrp_savings`                  │
+│  • `vw_hub_route_analytics` (Total Op Cost, Detours & 60m SLA)    │
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
 │               Power BI Fleet & Hub Site Optimizer                 │
-│  • Interactive regional SLA map (Bubble size = weekly shipments)  │
-│  • Warehouse Lease vs. Annual Fleet Fuel trade-off breakdown      │
-│  • Spring-thaw detour manifest sorted by delay penalty            │
+│  • Native Bubble Map (SLA coverage) + Shape Map (60m Isochrones)  │
+│  • Grouped Hub × Season Total Cost comparison chart               │
+│  • Multi-Stop VRP Savings KPI & exportable detour dispatch manifest│
 └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -59,14 +60,18 @@ freight-routing-optimizer/
 ├── data/
 │   ├── powerbi_hubs.geojson            # Candidate Winnipeg warehouse locations
 │   ├── powerbi_destinations.geojson    # 15 Southern Manitoba customer/ag depots
-│   └── powerbi_routes.geojson          # Simplified simulated truck route geometries
+│   ├── powerbi_routes.geojson          # Simplified simulated truck route geometries
+│   ├── powerbi_isochrones.geojson      # 60-minute drive-time polygons (Normal vs. Spring)
+│   └── powerbi_isochrones.json         # TopoJSON boundary file for Power BI Shape Map
 ├── dashboard/
 │   └── Winnipeg_Freight_Hub_Optimizer.pbix
 ├── sql/
 │   └── schema.sql                      # PostGIS tables, spatial indexes & analytical view
 ├── src/
 │   ├── 01_load_locations.py            # Loads candidate hubs & regional stops to PostGIS
-│   └── 02_route_simulator.py           # Downloads OSM graph, runs Dijkstra & loads routes
+│   ├── 02_route_simulator.py           # Downloads OSM graph, runs Dijkstra & loads routes
+│   ├── 03_generate_isochrones.py       # Builds 60-min concave-hull service polygons
+│   └── 04_milkrun_vrp.py               # Solves multi-stop CVRP milk runs via OR-Tools
 ├── .env.example                        # Database connection variables template
 └── README.md
 ```
@@ -77,11 +82,16 @@ freight-routing-optimizer/
 
 1. **Database Setup:** Create `freight_optimizer_db` in PostgreSQL 14, enable PostGIS (`CREATE EXTENSION postgis;`), and execute `sql/schema.sql`.
 2. **Environment Variables:** Copy `.env.example` to `.env` and populate `DB_USER`, `DB_PASS`, `DB_HOST`, `DB_PORT`, and `DB_NAME=freight_optimizer_db`.
-3. **Run ETL & Routing Simulation:**
+3. **Run ETL, Routing, Isochrone & VRP Pipelines:**
    ```bash
    conda activate gis
-   pip install osmnx networkx scikit-learn geopandas sqlalchemy psycopg[binary] geoalchemy2
+   pip install osmnx networkx scikit-learn ortools geopandas sqlalchemy psycopg[binary] geoalchemy2
    python src/01_load_locations.py
    python src/02_route_simulator.py
+   python src/03_generate_isochrones.py
+   python src/04_milkrun_vrp.py (yet to be implemented)
    ```
-4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
+
+   ---
+   
+5. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
