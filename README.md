@@ -79,10 +79,10 @@ freight-routing-optimizer/
 
 1. **Database Setup:** Create `freight_optimizer_db` in PostgreSQL 14, enable PostGIS (`CREATE EXTENSION postgis;`), and execute `sql/schema.sql`.
 2. **Environment Variables:** Copy `.env.example` to `.env` and populate `DB_USER`, `DB_PASS`, `DB_HOST`, `DB_PORT`, and `DB_NAME=freight_optimizer_db`.
-3. **Run ETL, Routing, Isochrone & VRP Pipelines:**
+3. **Run ETL, Routing, & Isochrone Pipelines:**
    ```bash
    conda activate gis
-   pip install osmnx networkx scikit-learn ortools geopandas sqlalchemy psycopg[binary] geoalchemy2
+   pip install osmnx networkx scikit-learn geopandas sqlalchemy psycopg[binary] geoalchemy2
    python src/01_load_locations.py
    python src/02_route_simulator.py
    python src/03_generate_isochrones.py
@@ -91,3 +91,4 @@ freight-routing-optimizer/
    ---
    
 4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
+Seasonal visualization: Note that Normal and Spring seasonal coverage polygons are standalone filled polygons in the Power BI Shape Map, and that the season filter switches between them.
