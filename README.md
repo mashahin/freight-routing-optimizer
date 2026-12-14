@@ -90,4 +90,4 @@ freight-routing-optimizer/
 
    ---
    
-5. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
+4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
