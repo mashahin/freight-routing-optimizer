@@ -88,7 +88,7 @@ freight-routing-optimizer/
    python src/03_generate_isochrones.py
    ```
    
-4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
+4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer_V1.0.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
 
 ---
 
