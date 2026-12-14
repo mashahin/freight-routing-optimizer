@@ -93,4 +93,4 @@ freight-routing-optimizer/
 ---
 
 ## Power BI Dashboard — Seasonal SLA Coverage
-Seasonal visualization: Note that Normal and Spring seasonal coverage polygons are standalone filled polygons in the Power BI Shape Map, and that the season filter switches between them.
+The dashboard displays Normal and Spring seasonal SLA coverage as separate filled polygons in the Power BI Shape Map. The season filter switches between the two polygon views, allowing users to compare geographic service coverage under normal and spring road-restriction conditions.
