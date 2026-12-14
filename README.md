@@ -71,7 +71,7 @@ freight-routing-optimizer/
 │   ├── 01_load_locations.py            # Loads candidate hubs & regional stops to PostGIS
 │   ├── 02_route_simulator.py           # Downloads OSM graph, runs Dijkstra & loads routes
 │   ├── 03_generate_isochrones.py       # Builds 60-min concave-hull service polygons
-│   └── 04_milkrun_vrp.py               # Solves multi-stop CVRP milk runs via OR-Tools
+│   └── 04_milkrun_vrp.py               # Solves multi-stop CVRP milk runs via OR-Tools (yet to be implemented)
 ├── .env.example                        # Database connection variables template
 └── README.md
 ```
@@ -89,7 +89,6 @@ freight-routing-optimizer/
    python src/01_load_locations.py
    python src/02_route_simulator.py
    python src/03_generate_isochrones.py
-   python src/04_milkrun_vrp.py (yet to be implemented)
    ```
 
    ---
