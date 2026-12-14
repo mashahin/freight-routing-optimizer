@@ -38,7 +38,7 @@ Freight carriers, food distributors, and agricultural haulers operating out of W
 │              PostgreSQL 14 + PostGIS Spatial Warehouse            │
 │  • `dim_hubs`, `dim_destinations` & `dim_isochrones` (GIST)       │
 │  • `fact_route_simulations` & `vw_hub_route_analytics`            |
-|                (Total Op Cost, Detours & 60m SLA)                 │
+|     (Total Op Cost, Detours & 60m SLA)                            │
 └─────────────────────────────────┬─────────────────────────────────┘
                                   │
                                   ▼
@@ -87,8 +87,10 @@ freight-routing-optimizer/
    python src/02_route_simulator.py
    python src/03_generate_isochrones.py
    ```
-
-   ---
    
 4. **Open Power BI:** Open `dashboard/Winnipeg_Freight_Hub_Optimizer.pbix` and click **Refresh** to load the latest warehouse simulation metrics.
+
+---
+
+## Power BI Dashboard — Seasonal SLA Coverage
 Seasonal visualization: Note that Normal and Spring seasonal coverage polygons are standalone filled polygons in the Power BI Shape Map, and that the season filter switches between them.
