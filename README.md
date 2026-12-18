@@ -1,20 +1,18 @@
 # Cold-Chain & Agricultural Freight Bottleneck Optimizer (Winnipeg & Southern Manitoba) — v2.0
-
 An end-to-end geospatial network routing, isochrone service-area modeling, combinatorial vehicle routing, and warehouse site-selection platform that quantifies total commercial trucking costs (diesel fuel, preventive maintenance, and driver labor), 60-minute delivery SLA coverage, multi-stop milk-run savings, and Manitoba Spring Road Weight Restriction detour penalties across Southern Manitoba.
 
 ## Business Problem & Commercial ROI
-
 Freight carriers, cold-chain food distributors, and agricultural haulers operating out of Winnipeg face two major spatial cost drivers: balancing commercial warehouse lease rates against outbound Class-8 fleet operating expenses, and absorbing detour penalties during Manitoba’s Spring Road Weight Restrictions (March–May) when heavy commercial trucks are forced off secondary provincial roads (PR routes).
-• The Challenge: Evaluating distribution hubs based solely on warehouse rent or straight-line ("as the crow flies") map distances hides substantial annual diesel burn, driver overtime, and missed 60-minute SLA windows when spring thaw bans hit secondary corridors.
-• The Solution: A Python (OSMnx + NetworkX + Google OR-Tools) -> PostGIS -> Power BI (v1.0) & Streamlit Web GIS (v2.0) spatial optimization platform that models real highway topology, simulates 120 route permutations across Normal and Spring Thaw regimes, generates 60-minute drive-time isochrone polygons, solves a Capacitated Vehicle Routing Problem (CVRP) for multi-stop milk runs, and compares total annual landed costs across 4 candidate Winnipeg metro hubs.
-• Key Findings Across Winnipeg Hubs:
+* **The Challenge:** Evaluating distribution hubs based solely on warehouse rent or straight-line ("as the crow flies") map distances hides substantial annual diesel burn, driver overtime, and missed 60-minute SLA windows when spring thaw bans hit secondary corridors.
+* **The Solution:** A Python (OSMnx + NetworkX + Google OR-Tools) -> PostGIS -> Power BI (v1.0) & Streamlit Web GIS (v2.0) spatial optimization platform that models real highway topology, simulates 120 route permutations across Normal and Spring Thaw regimes, generates 60-minute drive-time isochrone polygons, solves a Capacitated Vehicle Routing Problem (CVRP) for multi-stop milk runs, and compares total annual landed costs across 4 candidate Winnipeg metro hubs.
+**Key Findings Across Winnipeg Hubs:**
 	• CentrePort Canada Way (HUB-01) — Lowest Total Cost & Maximum SLA Coverage: Direct access to the Perimeter Highway (PTH 101/100) and Trans-Canada West without inner-city staging delays yields the lowest combined fleet operating + lease cost and maximum 60-minute SLA reach.
 	• Headingley (HUB-04) — Highest Total Landed Cost: Longer outbound distances and seasonal detour exposure to eastern and southern Manitoba depots make Headingley the highest-cost hub across the 15-stop regional network.
 	• Multi-Stop Milk-Run Consolidation (OR-Tools): Consolidating nearby regional depots onto 26-pallet trailers reduces annual loop mileage by ~18–25%, with elevated savings during spring road restrictions.
 
 ## System Architecture (v1.0 & v2.0)
 
-text
+```text
 ┌───────────────────────────────────────────────────────────────────┐
 │               OpenStreetMap Highway Network (`OSMnx`)             │
 │  Southern Manitoba Arterial Graph (PTH 1, 75, 59, 6, 7, 100/101)  │
@@ -46,7 +44,7 @@ text
 
 ## Repository Structure
 
-text
+```text
 freight-routing-optimizer/
 ├── app.py                              # [v2.0] Interactive Streamlit + Folium + Altair Web GIS UI
 ├── data/
@@ -67,7 +65,7 @@ freight-routing-optimizer/
 ├── .env.example                        # Database connection variables template
 ├── .gitignore                          # Excludes .env, caches, and heavy .graphml files
 └── README.md
-
+```
 
 ## Setup & Execution Guide
 
@@ -75,19 +73,20 @@ freight-routing-optimizer/
 
 1. Database Setup: Create freight_optimizer_db in PostgreSQL 14+, enable PostGIS (CREATE EXTENSION IF NOT EXISTS postgis;), and execute sql/schema.sql.
 2. Environment Variables: Copy .env.example to .env and populate DB_USER, DB_PASS, DB_HOST, DB_PORT, and DB_NAME=freight_optimizer_db.
-3. Python Dependencies:bash
+3. Python Dependencies:
+```bash
 conda activate gis
 pip install osmnx networkx scikit-learn ortools geopandas sqlalchemy psycopg[binary] geoalchemy2 streamlit streamlit-folium folium altair
-
+```
 
 **Part 1: Version 1.0 Pipeline & Power BI Desktop Dashboard**
 
 Run the core location loader and seasonal highway route simulator (Normal vs. Spring Restriction road bans):
-bash
+```bash
 python src/01_load_locations.py
 python src/02_route_simulator.py
-
-Launch the v1.0 Power BI Dashboard:
+```
+### Launch the v1.0 Power BI Dashboard:
 1. Open dashboard/Winnipeg_Freight_Hub_Optimizer.pbix in Power BI Desktop.
 2. Click Refresh on the Home ribbon to pull the latest simulated routes from vw_hub_route_analytics.
 3. Use the Candidate Hub and Season Mode slicers to inspect annual Class-8 fleet operating costs ($0.92/km fuel, $0.45/km maintenance, $38.00/hr driver labor), 10-week spring thaw detour penalties, and 60-minute SLA coverage. (Built with native Power BI Map and Shape Map visuals—no Microsoft 365 AppSource sign-in required).
