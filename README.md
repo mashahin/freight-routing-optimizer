@@ -12,7 +12,6 @@ Freight carriers, cold-chain food distributors, and agricultural haulers operati
 * Multi-Stop Milk-Run Consolidation (OR-Tools): Consolidating nearby regional depots onto 26-pallet trailers reduces annual loop mileage by ~18–25%, with elevated savings during spring road restrictions.
 
 ## System Architecture (v1.0 & v2.0)
-
 ```text
 ┌───────────────────────────────────────────────────────────────────┐
 │               OpenStreetMap Highway Network (`OSMnx`)             │
@@ -45,10 +44,8 @@ Freight carriers, cold-chain food distributors, and agricultural haulers operati
 ```
 
 ## Repository Structure
-
 ```text
 freight-routing-optimizer/
-├── app.py                              # [v2.0] Interactive Streamlit + Folium + Altair Web GIS UI
 ├── data/
 │   ├── powerbi_hubs.geojson            # Candidate Winnipeg warehouse locations
 │   ├── powerbi_destinations.geojson    # 15 Southern Manitoba customer/ag depots
@@ -64,6 +61,7 @@ freight-routing-optimizer/
 │   ├── 02_route_simulator.py           # [v1.0] Downloads OSM graph, runs Dijkstra & loads routes
 │   ├── 03_generate_isochrones.py       # [v1.0] Builds 60-min concave-hull service polygons
 │   └── 04_milkrun_vrp.py               # [v2.0] Solves multi-stop CVRP milk runs via OR-Tools
+├── app.py                              # [v2.0] Interactive Streamlit + Folium + Altair Web GIS UI
 ├── .env.example                        # Database connection variables template
 ├── .gitignore                          # Excludes .env, caches, and heavy .graphml files
 └── README.md
@@ -72,7 +70,6 @@ freight-routing-optimizer/
 ## Setup & Execution Guide
 
 ### Prerequisites & Environment Setup
-
 1. Database Setup: Create freight_optimizer_db in PostgreSQL 14+, enable PostGIS (CREATE EXTENSION IF NOT EXISTS postgis;), and execute sql/schema.sql.
 2. Environment Variables: Copy .env.example to .env and populate DB_USER, DB_PASS, DB_HOST, DB_PORT, and DB_NAME=freight_optimizer_db.
 3. Python Dependencies:
@@ -82,38 +79,30 @@ pip install osmnx networkx scikit-learn ortools geopandas sqlalchemy psycopg[bin
 ```
 
 ### Part 1: Version 1.0 Pipeline & Power BI Desktop Dashboard
-
 Run the core location loader and seasonal highway route simulator (Normal vs. Spring Restriction road bans):
 ```bash
 python src/01_load_locations.py
 python src/02_route_simulator.py
 python src/03_generate_isochrones.py
 ```
-
-### Launch the v1.0 Power BI Dashboard:
-
+#### Launch the v1.0 Power BI Dashboard:
 1. Open dashboard/Winnipeg_Freight_Hub_Optimizer.pbix in Power BI Desktop.
 2. Click Refresh on the Home ribbon to pull the latest simulated routes from vw_hub_route_analytics.
 3. Use the Candidate Hub and Season Mode slicers to inspect annual Class-8 fleet operating costs ($0.92/km fuel, $0.45/km maintenance, $38.00/hr driver labor), 10-week spring thaw detour penalties, and 60-minute SLA coverage. (Built with native Power BI Map and Shape Map visuals—no Microsoft 365 AppSource sign-in required).
 4. Generate 60-Minute Drive-Time Isochrones: Computes single-source Dijkstra reachability (60 mins minus urban staging penalties) across the cached Manitoba highway graph, wraps reachable nodes in shapely.concave_hull polygons, and loads dim_isochrones into PostGIS.
 
 ### Part 2: Version 2.0 Upgrades (Isochrones, OR-Tools Milk Runs & Streamlit Web GIS)
-
-**Extend the v1.0 database with 60-minute drive-time service polygons and multi-stop Capacitated Vehicle Routing (Google OR-Tools), then launch the unified Web GIS application:**
-
+Extend the v1.0 database with 60-minute drive-time service polygons and multi-stop Capacitated Vehicle Routing (Google OR-Tools), then launch the unified Web GIS application:
 1. Run Multi-Stop Milk-Run VRP Optimization (Google OR-Tools):
 ```bash
 python src/04_milkrun_vrp.py
 ```
 Solves a Capacitated Vehicle Routing Problem (26-pallet 53-foot trailer capacity, 6 pallets/visit, up to 4 stops per loop across 5 available vehicles per hub) and persists annualized mileage and cost savings into fact_vrp_savings.
-
 2 Launch the v2.0 Interactive Web GIS Dashboard (Streamlit + Folium + Altair):
 ```bash
 streamlit run app.py
 ```
-
 Opens http://localhost:8501 in your browser with:
-
 * **Multi-Layer Interactive Street Map (Folium):** Overlays 60-minute drive-time isochrones, Z-sorted highway route trajectories (keeping green Within 60m SLA routes cleanly visible on top), and shipment-weighted customer depots.
 * **Dynamic Stacked Cost Chart (Altair):** Compares all 4 candidate Winnipeg hubs side-by-side with Annual Fleet Op Cost at the base and Annual Lease stacked on top, updating live between Normal and Spring Restriction.
 * **Detour Dispatch Manifest:** Full route-by-route breakdown of detour miles, driver delay, and SLA status.
