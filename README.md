@@ -102,7 +102,7 @@ Solves a Capacitated Vehicle Routing Problem (26-pallet 53-foot trailer capacity
 ```bash
 streamlit run app.py
 ```
-Opens http://localhost:8501 in your browser with:
+This opens http://localhost:8501 in your browser with:
 * **Multi-Layer Interactive Street Map (Folium):** Overlays 60-minute drive-time isochrones, Z-sorted highway route trajectories (keeping green Within 60m SLA routes cleanly visible on top), and shipment-weighted customer depots.
 * **Dynamic Stacked Cost Chart (Altair):** Compares all 4 candidate Winnipeg hubs side-by-side with Annual Fleet Op Cost at the base and Annual Lease stacked on top, updating live between Normal and Spring Restriction.
 * **Detour Dispatch Manifest:** Full route-by-route breakdown of detour miles, driver delay, and SLA status.
