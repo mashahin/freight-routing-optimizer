@@ -59,7 +59,7 @@ for _, h in hubs.iterrows():
         return demands[manager.IndexToNode(from_index)]
 
     demand_cb_idx = routing.RegisterUnaryTransitCallback(demand_callback)
-    routing.AddDimensionWithVehicleCapacity(demand_cb_idx, 0, [4]*5, True, "Capacity")
+    routing.AddDimensionWithVehicleCapacity(demand_cb_idx, 0, [26]*5, True, "Capacity")
 
     search_params = pywrapcp.DefaultRoutingSearchParameters()
     search_params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
